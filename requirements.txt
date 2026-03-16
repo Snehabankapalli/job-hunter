@@ -1,0 +1,15 @@
+# Core AI
+anthropic>=0.40.0
+
+# Google Sheets
+gspread>=6.0.0
+google-auth>=2.28.0
+
+# Resume parsing & generation
+python-docx>=1.1.0
+
+# Job API (Phase 2)
+requests>=2.32.0
+
+# Environment
+python-dotenv>=1.0.0
