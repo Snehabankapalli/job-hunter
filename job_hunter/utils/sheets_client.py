@@ -1,8 +1,9 @@
 """
 Google Sheets client for job application tracking.
 
-Authentication: service account JSON (downloaded from Google Cloud Console).
-The sheet must have the service account email added as an Editor.
+Authentication (in priority order):
+  1. Service account JSON — set GOOGLE_SHEETS_CREDENTIALS_PATH in .env
+  2. Application Default Credentials — run `gcloud auth application-default login`
 
 Schema (columns A–L):
   job_id | company | title | location | jd_url | h1b_status | resume_version
@@ -49,10 +50,16 @@ class JobStatus:
 
 
 def _get_client():
-    """Lazy-import gspread and authenticate."""
+    """
+    Lazy-import gspread and authenticate.
+
+    Tries service account JSON first; falls back to Application Default
+    Credentials (set up via `gcloud auth application-default login`).
+    """
     try:
         import gspread
         from google.oauth2.service_account import Credentials
+        from google.auth import default as google_auth_default
     except ImportError as exc:
         raise ImportError(
             "gspread and google-auth are required: pip install gspread google-auth"
@@ -62,9 +69,15 @@ def _get_client():
         "https://spreadsheets.google.com/feeds",
         "https://www.googleapis.com/auth/drive",
     ]
-    creds = Credentials.from_service_account_file(
-        config.google_sheets_credentials_path, scopes=scopes
-    )
+
+    creds_path = config.google_sheets_credentials_path
+    if creds_path and __import__("pathlib").Path(creds_path).exists():
+        logger.debug("Authenticating via service account: %s", creds_path)
+        creds = Credentials.from_service_account_file(creds_path, scopes=scopes)
+    else:
+        logger.debug("Service account file not found — using Application Default Credentials")
+        creds, _ = google_auth_default(scopes=scopes)
+
     return gspread.authorize(creds)
 
 
