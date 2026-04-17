@@ -1,6 +1,10 @@
 # AI Job Hunter Pipeline
 
-An agentic job-search automation system built with Claude AI. Discovers H1B-friendly senior data engineering roles, tailors your resume per JD, scores ATS compatibility, generates recruiter outreach, and tracks follow-ups — all from a single CLI command.
+[![CI](https://github.com/Snehabankapalli/job-hunter/actions/workflows/ci.yml/badge.svg)](https://github.com/Snehabankapalli/job-hunter/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+An agentic job-search automation system built with Claude AI. Discovers H1B-friendly senior data engineering roles, tailors your resume per JD, scores ATS compatibility, generates recruiter outreach, and tracks follow-ups, all from a single CLI command.
 
 ```
 python run.py --mode all
